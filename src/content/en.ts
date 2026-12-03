@@ -1,7 +1,7 @@
 // English copy. Wording is final: change it only when Natasha asks.
 // Rules: American spelling, no trailing periods in list items.
 import type { Copy } from './types';
-import { site, orgId, offer, review, usd, sameAs, nataliaSameAs } from './jsonld';
+import { site, orgId, offer, usd, sameAs, nataliaSameAs } from './jsonld';
 
 const description =
   'Garment patterns, virtual fitting, technical documentation and 3D visualization from independent specialists with real pattern-making and production experience.';
@@ -39,10 +39,6 @@ export const en: Copy = {
       offer('3D Garment & Accessory Visualization', 'Detailed 3D models of garments and accessories for catalogs, animation and CGI projects.', usd(75, 230, 'per style')),
       offer('Custom Avatars', 'Custom avatars from photos of a fit model or individual client for garment development and virtual fitting.', usd(75, 75, 'per avatar')),
       offer('Sketch to Technical Design', 'A rough sketch or design idea turned into a clear technical drawing and a detailed brief for pattern development and sampling.', usd(50, undefined, 'per style')),
-    ],
-    review: [
-      review('Nelya Baker', 'Natasha is a true master of her craft. No matter how complex the product, she always creates its 3D model quickly and to a high standard, capturing texture and print accurately.'),
-      review('Lyudmila Berillo', "Working with Natalia, I'm confident that even my boldest ideas will be turned into well-made patterns, with a construction that expresses my vision as fully as possible. She is devoted to her craft, highly skilled in many techniques and never afraid to experiment!"),
     ],
   },
 

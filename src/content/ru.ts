@@ -2,7 +2,7 @@
 // Тексты утверждены Натальей (октябрь 2026). Отзывы — дословные оригиналы клиенток.
 // Правила: «видеопревью» слитно; «технический эскиз» (не «рисунок»); пункты списков без точки в конце.
 import type { Copy } from './types';
-import { site, orgId, offer, review, rub, sameAs, nataliaSameAs } from './jsonld';
+import { site, orgId, offer, rub, sameAs, nataliaSameAs } from './jsonld';
 
 const description =
   'Разработка лекал, виртуальная примерка, технологическая документация и 3D-визуализация одежды. За каждым проектом — практический опыт создания одежды и работы на швейном производстве.';
@@ -57,7 +57,6 @@ export const ru: Copy = {
       offer('Индивидуальные аватары', svc.avatars, rub(5000, 5000, 'за аватар')),
       offer('Техническая проработка эскиза', svc.brief, rub(3000, undefined, 'за модель')),
     ],
-    review: [review('Неля Бэйкер', reviewNelya), review('Людмила Берилло', reviewLyudmila)],
   },
 
   ui: {
