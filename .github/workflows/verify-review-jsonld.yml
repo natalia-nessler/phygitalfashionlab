@@ -1,0 +1,78 @@
+name: Verify testimonial structured data
+on:
+  push:
+    branches: ['verify/remove-review-jsonld']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 918e5a6997d93a9f85285f8b5b8a3a00a094c224
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify the two built homepages
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { existsSync, readFileSync } from 'node:fs';
+          const expected = {"en":{"people":["Nelya Baker","Lyudmila Berillo"],"quotes":["&quot;Natasha is a true master of her craft. No matter how complex the product, she always creates its 3D model quickly and to a high standard, capturing texture and print accurately.&quot;","&quot;Working with Natalia, I&#39;m confident that even my boldest ideas will be turned into well-made patterns, with a construction that expresses my vision as fully as possible. She is devoted to her craft, highly skilled in many techniques and never afraid to experiment!&quot;"],"images":["/img/testimonial-nelya-baker.jpg","/img/testimonial-lyudmila-berillo.jpg"]},"ru":{"people":["Неля Бэйкер","Людмила Берилло"],"quotes":["«Наташа настоящий мастер своего дела — каким бы сложным ни был товар, она всегда быстро и качественно создает для него 3D-модель, точно передает текстуру и принт.»","«С Натальей я, как дизайнер, уверена, что мои даже самые дерзкие идеи будут упакованы в качественные лекала, а конструкция будет максимально выражать задуманное. Она фанатик своего дела, на высоком уровне владеет многими техниками и не боится экспериментов!»"],"images":["/img/testimonial-nelya-baker.jpg","/img/testimonial-lyudmila-berillo.jpg"]}};
+          
+          function assertNoReview(value) {
+            if (value === null || typeof value !== 'object') return;
+            assert.ok(!Object.hasOwn(value, 'review'), 'Unexpected JSON-LD review property');
+            assert.notEqual(value['@type'], 'Review', 'Unexpected JSON-LD Review object');
+            for (const child of Object.values(value)) assertNoReview(child);
+          }
+          
+          for (const [lang, route] of [['en', '/'], ['ru', '/ru/']]) {
+            const html = readFileSync('dist' + route + 'index.html', 'utf8');
+            assert.match(html, new RegExp('<html\\b[^>]*\\blang="' + lang + '"'));
+            const scripts = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+            const data = scripts.map(([, source]) => JSON.parse(source));
+            for (const type of ['Organization', 'FAQPage']) {
+              assert.ok(data.some(block => block['@type'] === type), route + ' is missing ' + type);
+            }
+            assertNoReview(data);
+          
+            const entries = html.match(/<section\b[^>]*\bid="m-reviews"[^>]*>[\s\S]*?<\/section>/)?.[0];
+            assert.ok(entries, route + ' is missing the testimonials section');
+            assert.match(html, /<section\b[^>]*\bid="about"[^>]*>(?:(?!<section\b[^>]*\bdata-screen=)[\s\S])*?\bid="m-reviews"/);
+            assert.deepEqual([...entries.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1]), expected[lang].people);
+            assert.deepEqual([...entries.matchAll(/<blockquote>([\s\S]*?)<\/blockquote>/g)].map(match => match[1]), expected[lang].quotes);
+            assert.deepEqual([...entries.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]), expected[lang].images);
+            for (const path of expected[lang].images) assert.ok(existsSync('dist' + path), 'Missing photo ' + path);
+            console.log(route, 'both testimonials and photos match the originals; JSON-LD has no reviews');
+          }
+          JS
+      - name: Open the two About sections in Chromium
+        run: |
+          set -eu
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/pfl-review-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --retry 5 --retry-connrefused http://127.0.0.1:4173/ -o /dev/null
+          for route in / /ru/; do
+            google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 \
+              --dump-dom "http://127.0.0.1:4173/${route#/}#about" \
+              > /tmp/pfl-review-dom.html 2> /tmp/pfl-review-chrome.log
+            node --input-type=module - "$route" <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const route = process.argv[2];
+          const dom = readFileSync('/tmp/pfl-review-dom.html', 'utf8');
+          const about = dom.match(/<section\b[^>]*\bid="about"[^>]*>/)?.[0];
+          assert.ok(about, 'Missing About section on ' + route);
+          assert.ok(!/\shidden\b/.test(about), 'About section remains hidden on ' + route);
+          assert.match(dom, /<section\b[^>]*\bid="m-reviews"[^>]*>/);
+          console.log(route, 'About section opens in Chromium and contains testimonials');
+          JS
+          done
