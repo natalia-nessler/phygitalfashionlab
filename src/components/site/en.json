@@ -1,0 +1,42 @@
+{
+  "index": {
+    "title": "Phygital Fashion Lab — Garment Development & 3D Visualization",
+    "description": "Garment patterns, virtual fitting, technical documentation and 3D visualization for catalogs, presentations and CGI."
+  },
+  "services": {
+    "title": "Services — Phygital Fashion Lab",
+    "description": "Explore garment pattern development, virtual fitting, technical documentation, custom avatars and 3D visualization for garments and accessories."
+  },
+  "our-work": {
+    "title": "Projects — Phygital Fashion Lab",
+    "description": "Explore garment patterns, virtual fittings, technical drawings, custom avatars and 3D models of clothing and accessories by Phygital Fashion Lab."
+  },
+  "about": {
+    "title": "About Us — Phygital Fashion Lab",
+    "description": "Meet Natalia Nessler and Polina Kosareva of Phygital Fashion Lab. Learn how we develop garments for production and create 3D models of clothing and accessories."
+  },
+  "contact": {
+    "title": "Contact — Phygital Fashion Lab",
+    "description": "Contact Natalia Nessler for pattern development, virtual fitting and 3D visualization or Polina Kosareva for garment technology and technical documentation."
+  },
+  "phoenix-jacket": {
+    "title": "The Phoenix Jacket — Phygital Fashion Lab",
+    "description": "The Phoenix Jacket for MILLA BERILLO DESIGN BUREAU. From the designer’s sketch to a 3D prototype, a cotton muslin fitting and the finished jacket."
+  },
+  "gazprom-media-dress": {
+    "title": "Gazprom Media Merch Dress — Phygital Fashion Lab",
+    "description": "Factory Base hired me to carry out the 3D fittings for Gazprom Media’s SPIEF dress. The first physical sample was approved."
+  },
+  "visual-bakery-showreel": {
+    "title": "3D Visualization for CGI Videos — Phygital Fashion Lab",
+    "description": "3D models, fabric textures and animation for CGI videos by Visual Bakery. Watch the showreel and explore the blouse, sneaker, bag and hoodie in 3D."
+  },
+  "custom-avatars": {
+    "title": "Custom 3D Avatar for CLO3D and Style3D — Phygital Fashion Lab",
+    "description": "Compare three types of 3D avatars for garment fitting. Explore interactive models and download the photo and measurement guide."
+  },
+  "sketch-to-technical-design": {
+    "title": "Technical Drawing & Garment Description — Phygital Fashion Lab",
+    "description": "See how a rough sketch becomes a technical drawing, a garment description and an AI concept preview. Explore a longline vest and the Crystal bridal gown."
+  }
+}

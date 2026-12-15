@@ -1,0 +1,180 @@
+<article class="case avatar-guide" aria-labelledby="case-title">
+  <header class="case-cover" id="top">
+    <div class="wrap case-cover-grid">
+      <a class="case-back mono" href="/portfolio/"><i class="arrow back" aria-hidden="true"></i> All projects</a>
+      <div class="case-heading">
+        <p class="eyebrow mono">Virtual fitting · CLO3D / Style3D</p>
+        <h1 id="case-title">Custom<br>3D Avatar</h1>
+        <p class="avatar-lead">A custom avatar recreates the body shape of your fit model or client. Use it to check how a garment fits in CLO3D or Style3D before you sew the first sample.</p>
+      </div>
+      <figure class="avatar-example" data-video-loop>
+        <video controls muted loop playsinline width="2142" height="1440" preload="none" poster="/site/assets/cover-custom-avatars.jpg" src="/video/custom-avatars-example.mp4" aria-label="4 reference photos alongside the resulting 3D avatar"></video>
+        <figcaption class="media-label mono">3D avatar based on 4 photos <button type="button" class="mono" hidden>Play</button></figcaption>
+      </figure>
+      <nav class="avatar-links mono" aria-label="On this page">
+        <a href="#compare">Compare avatars <i class="arrow down" aria-hidden="true"></i></a>
+        <a href="#process">How it works <i class="arrow down" aria-hidden="true"></i></a>
+        <a href="#guide">Photo guide <i class="arrow down" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="case-step avatar-compare" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="case-intro">
+        <div>
+          <p class="eyebrow mono">Choosing an avatar</p>
+          <h2 class="display" id="compare-title">Three types<br>of avatars</h2>
+        </div>
+        <p>All three avatars are based on the same person. Compare how closely each one follows the original body shape and which features you can adjust.</p>
+      </div>
+      <div class="compare-tools" hidden>
+        <div class="view-options mono" role="group" aria-label="Compare views">
+          <button type="button" data-view="model" aria-pressed="true">3D models</button>
+          <button type="button" data-view="mesh" aria-pressed="false">Meshes</button>
+        </div>
+        <p class="comparison-note" id="mesh-note" hidden>The personal avatar’s mesh is so dense that it looks black. The interactive 3D preview uses a simplified version.</p>
+        <div class="type-options mono" role="group" aria-label="Choose an avatar">
+          <button type="button" aria-controls="for-brands" aria-pressed="true">For brands</button>
+          <button type="button" aria-controls="personal" aria-pressed="false">Personal</button>
+          <button type="button" aria-controls="universal" aria-pressed="false">Basic</button>
+        </div>
+      </div>
+      <div class="avatar-types">
+        <section id="for-brands" class="avatar-type" aria-labelledby="for-brands-heading">
+          <div class="type-heading">
+            <p class="mono"><span>01</span> <span><span class="avatar-sr">Software </span>CLO3D and Style3D</span></p>
+            <h3 id="for-brands-heading">Avatar for brands</h3>
+          </div>
+          <figure aria-label="Preview" class="object-card" data-item="for-brands" data-name="Avatar for brands in 3D" data-orbit="0deg 90deg auto" data-model="/models/avatar-for-brands.glb">
+            <div class="object-stage">
+              <img src="/img/poster-avatar-for-brands.jpg" width="1080" height="1920" alt="Avatar for brands, front view" loading="lazy">
+            </div>
+            <figcaption class="media-label mono">
+              <button type="button" class="object-cover" aria-label="Rotate in 3D — Avatar for brands">
+                <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+                Rotate in 3D
+              </button>
+              <span role="status"></span>
+              <button type="button" data-reset hidden>Reset view</button>
+            </figcaption>
+          </figure>
+          <a class="case-image mesh" href="/site/assets/custom-avatars/mesh-for-brands.jpg" aria-label="Enlarge mesh — Avatar for brands">
+            <img src="/site/assets/custom-avatars/mesh-for-brands.jpg" width="1080" height="1920" alt="Mesh of the avatar for brands: an even, light mesh of the standard CLO3D avatar" loading="lazy">
+            <span class="media-label mono">Mesh</span>
+          </a>
+          <dl class="type-details">
+            <div><dt class="mono">Recommended for</dt><dd>A brand avatar based on a fit model's figure</dd></div>
+            <div><dt class="mono">Accuracy</dt><dd>Some deviations: the software adapts the figure to its standard avatar</dd></div>
+            <div><dt class="mono">Symmetry</dt><dd>Nearly symmetric</dd></div>
+            <div><dt class="mono">File size</dt><dd>Light</dd></div>
+            <div><dt class="mono">Textures, hair, shoes</dt><dd>Changed freely, like on a standard CLO3D / Style3D avatar</dd></div>
+          </dl>
+        </section>
+        <section id="personal" class="avatar-type" aria-labelledby="personal-heading">
+          <div class="type-heading">
+            <p class="mono"><span>02</span> <span><span class="avatar-sr">Software </span>CLO3D</span></p>
+            <h3 id="personal-heading">Personal avatar</h3>
+          </div>
+          <figure aria-label="Preview" class="object-card" data-item="personal" data-name="Personal avatar in 3D" data-orbit="0deg 90deg auto" data-model="/models/avatar-personal.glb">
+            <div class="object-stage">
+              <img src="/img/poster-avatar-personal.jpg" width="1080" height="1920" alt="Personal avatar, front view" loading="lazy">
+            </div>
+            <figcaption class="media-label mono">
+              <button type="button" class="object-cover" aria-label="Rotate in 3D — Personal avatar">
+                <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+                Rotate in 3D
+              </button>
+              <span role="status"></span>
+              <button type="button" data-reset hidden>Reset view</button>
+            </figcaption>
+          </figure>
+          <a class="case-image mesh" href="/site/assets/custom-avatars/mesh-personal.jpg" aria-label="Enlarge mesh — Personal avatar">
+            <img src="/site/assets/custom-avatars/mesh-personal.jpg" width="1080" height="1920" alt="Mesh of the personal avatar: so dense that the body looks black" loading="lazy">
+            <span class="media-label mono">Mesh</span>
+          </a>
+          <dl class="type-details">
+            <div><dt class="mono">Recommended for</dt><dd>Made-to-measure</dd></div>
+            <div><dt class="mono">Accuracy</dt><dd>The most accurate</dd></div>
+            <div><dt class="mono">Symmetry</dt><dd>Asymmetric, true to the person's figure</dd></div>
+            <div><dt class="mono">File size</dt><dd>Heavy (needs a powerful computer)</dd></div>
+            <div><dt class="mono">Textures, hair, shoes</dt><dd>—</dd></div>
+          </dl>
+        </section>
+        <section id="universal" class="avatar-type" aria-labelledby="universal-heading">
+          <div class="type-heading">
+            <p class="mono"><span>03</span> <span><span class="avatar-sr">Software </span>CLO3D</span></p>
+            <h3 id="universal-heading">Basic avatar</h3>
+          </div>
+          <figure aria-label="Preview" class="object-card" data-item="universal" data-name="Basic avatar in 3D" data-orbit="0deg 90deg auto" data-model="/models/avatar-universal.glb">
+            <div class="object-stage">
+              <img src="/img/poster-avatar-universal.jpg" width="1080" height="1920" alt="Basic avatar, front view" loading="lazy">
+            </div>
+            <figcaption class="media-label mono">
+              <button type="button" class="object-cover" aria-label="Rotate in 3D — Basic avatar">
+                <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+                Rotate in 3D
+              </button>
+              <span role="status"></span>
+              <button type="button" data-reset hidden>Reset view</button>
+            </figcaption>
+          </figure>
+          <a class="case-image mesh" href="/site/assets/custom-avatars/mesh-universal.jpg" aria-label="Enlarge mesh — Basic avatar">
+            <img src="/site/assets/custom-avatars/mesh-universal.jpg" width="1080" height="1920" alt="Mesh of the basic avatar: a light, even mesh" loading="lazy">
+            <span class="media-label mono">Mesh</span>
+          </a>
+          <dl class="type-details">
+            <div><dt class="mono">Recommended for</dt><dd>Both</dd></div>
+            <div><dt class="mono">Accuracy</dt><dd>Accurate body; standard head, hands and feet</dd></div>
+            <div><dt class="mono">Symmetry</dt><dd>Your choice: symmetric or asymmetric</dd></div>
+            <div><dt class="mono">File size</dt><dd>Light</dd></div>
+            <div><dt class="mono">Textures, hair, shoes</dt><dd>—</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-step avatar-process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="case-intro">
+        <div>
+          <p class="eyebrow mono">The process</p>
+          <h2 class="display" id="process-title">How it<br>works</h2>
+        </div>
+        <p>Start with a 3D body scan or 4 photos and a set of measurements. We agree on the file format before work begins, based on the software you use.</p>
+      </div>
+      <ol class="avatar-steps">
+        <li><h3>Avatar selection</h3><p>Tell us who you’ll be fitting and which software you use. We’ll help you choose the right type of avatar.</p></li>
+        <li><h3>Photos or scan</h3><p>Share your 3D scan, or follow the <a href="#guide">photo guide</a> to take 4 photos and 7 measurements.</p></li>
+        <li><h3>Scan preparation</h3><p>We generate a 3D scan from your photos using AI or prepare your existing scan. We then check it against your measurements.</p></li>
+        <li><h3>Avatar creation</h3><p>We build the avatar from the scan. For a basic avatar, you can choose whether to keep the figure’s natural asymmetry.</p></li>
+        <li><h3>Review &amp; delivery</h3><p>We check the measurements once more, review the avatar with you and send the file in the agreed format.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="case-step avatar-prep" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="prep-layout">
+        <div class="prep-copy">
+          <p class="eyebrow mono">Before the shoot</p>
+          <h2 class="display" id="guide-title">Photo &amp;<br>measurement<br>guide</h2>
+          <p>The guide shows where to place the camera, how to stand and where to take each measurement.</p>
+          <dl class="prep-list">
+            <div><dt>4 photos</dt><dd>Front, back, left and right</dd></div>
+            <div><dt>7 measurements</dt><dd>Height, bust, underbust, waist, hips, upper arm and thigh</dd></div>
+          </dl>
+          <a class="btn" href="/files/avatar-photo-guide-en.pdf" download="avatar-photo-guide-en.pdf" target="_blank" rel="noopener">Download the guide (PDF) <i class="arrow down" aria-hidden="true"></i></a>
+        </div>
+        <a class="case-image guide-sheet" href="/site/assets/custom-avatars/photo-guide-en.jpg" aria-label="Enlarge the photo and measurement guide">
+          <img src="/site/assets/custom-avatars/photo-guide-en.jpg" width="2007" height="2971" loading="lazy" alt="Photo and measurement guide with the 4 reference angles and a diagram of the measurements">
+        </a>
+      </div>
+      <div class="case-actions">
+        <a class="case-back mono" href="/portfolio/"><i class="arrow back" aria-hidden="true"></i> All projects</a>
+        <button type="button" class="btn primary" data-service="avatars" aria-haspopup="dialog" aria-controls="service-info">Order this service <i class="arrow" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </section>
+</article>

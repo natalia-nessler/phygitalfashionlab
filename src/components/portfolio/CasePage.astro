@@ -1,36 +1,33 @@
 ---
 // Individual project routes and structured data are shared by both language editions.
-import Editorial from '../editorial/Editorial.astro';
-import { projectScreens } from '../editorial/data.mjs';
-import Base from '../../layouts/Base.astro';
+import Site from '../site/Site.astro';
+import english from '../site/en.json';
+import russian from '../site/ru.json';
 import { en } from '../../content/en';
 import { site, orgId } from '../../content/jsonld';
 import { caseUi, casePath } from '../../portfolio';
 import type { Project, CaseCopy, MediaRef } from '../../portfolio/types';
-import { getImage } from 'astro:assets';
+
 
 interface Props { project: Project; lang: 'en' | 'ru' }
 const { project, lang } = Astro.props;
 const c = project[lang] as CaseCopy;
 const ui = caseUi[lang];
-// A title may have a line break (\n): shown as two lines, one line elsewhere
-const titleText = c.title.replace(/\n/g, ' ');
-const other = lang === 'ru' ? 'en' : 'ru';
-const hasOther = !!project[other];
-// Address of this page in a language: a project's own path (guide pages) or /portfolio/<slug>/
-const pathOf = (l: 'en' | 'ru') => project.path?.[l] ?? casePath(l, project.slug);
-const path = pathOf(lang);
-const screen = (projectScreens as Record<string, string>)[project.slug];
-const alternates = hasOther
-  ? [{ lang: 'en', path: pathOf('en') }, { lang: 'ru', path: pathOf('ru') }, { lang: 'x-default', path: pathOf('en') }]
-  : [];
+const entries = {
+  '3d-patterns-phoenix-jacket': ['phoenix-jacket', 'pattern'],
+  '3d-fitting-gazprom-media-dress': ['gazprom-media-dress', 'fitting'],
+  '3d-visualization-cgi-showreel': ['visual-bakery-showreel', 'visual'],
+  'custom-avatars': ['custom-avatars', 'avatars'],
+  'sketch-to-technical-design': ['sketch-to-technical-design', 'brief'],
+} as const;
+const [page, service] = entries[project.slug as keyof typeof entries];
+const meta = (lang === 'ru' ? russian : english)[page];
+const titleText = meta.title.replace(' — Phygital Fashion Lab', '');
+const path = project.path?.[lang] ?? casePath(lang, project.slug);
 
 // Every video on the page, for VideoObject structured data
 const videos = c.blocks.flatMap((b) => (b.kind === 'steps' ? b.steps.flatMap((st) => (Array.isArray(st.media) ? st.media : [st.media])) : b.kind === 'result' ? b.media : []))
   .filter((m): m is Extract<MediaRef, { kind: 'video' }> => m.kind === 'video');
-const coverUrl = c.cover
-  ? new URL((await getImage({ src: c.cover.img, width: Math.min(c.cover.img.width, 1600), format: 'jpg' })).src, site).href
-  : c.ogImage ? new URL(c.ogImage, site).href : undefined;
 const pageUrl = new URL(path, site).href;
 const ogImage = c.ogImage ? { src: c.ogImage, width: 1200, height: 630 } : undefined;
 
@@ -40,13 +37,13 @@ const jsonLd = [
     '@type': 'CreativeWork',
     '@id': `${pageUrl}#case`,
     name: titleText,
-    headline: c.metaTitle,
-    description: c.metaDescription,
+    headline: titleText,
+    description: meta.description,
     inLanguage: lang,
     ...(project.year && { dateCreated: String(project.year) }),
     datePublished: project.published,
     url: pageUrl,
-    ...(coverUrl && { image: coverUrl }),
+    ...(ogImage && { image: new URL(ogImage.src, site).href }),
     creator: { '@id': orgId },
     author: { '@type': 'Person', name: en.contact.people[project.provider].name },
     ...(project.client && { mentions: { '@type': 'Organization', name: project.client.name, ...(project.client.url && { url: project.client.url }) } }),
@@ -65,12 +62,10 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Phygital Fashion Lab', item: new URL(ui.homePath, site).href },
-      { '@type': 'ListItem', position: 2, name: ui.allProjects, item: new URL(ui.portfolioPath, site).href },
+      { '@type': 'ListItem', position: 2, name: lang === 'ru' ? 'Проекты' : 'Projects', item: new URL(ui.portfolioPath, site).href },
       { '@type': 'ListItem', position: 3, name: titleText, item: pageUrl },
     ],
   },
 ];
 ---
-<Base editorial lang={ui.lang} locale={ui.locale} title={c.metaTitle} description={c.metaDescription} path={path} alternates={alternates} jsonLd={jsonLd} ogImage={ogImage}>
-  <Editorial lang={lang} screen={screen} alternatePath={hasOther ? pathOf(other) : ui.homePath} />
-</Base>
+<Site {lang} {page} {service} {jsonLd} {ogImage} />

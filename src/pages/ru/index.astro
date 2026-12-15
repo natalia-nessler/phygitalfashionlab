@@ -1,7 +1,5 @@
 ---
-// Russian page: https://phygitalfashionlab.com/ru/
-import Home from '../../components/Home.astro';
+import Site from '../../components/site/Site.astro';
 import { ru } from '../../content/ru';
-import { alternates } from '../../content/alternates';
 ---
-<Home t={ru} path="/ru/" alternates={alternates} />
+<Site lang="ru" page="index" jsonLd={[ru.jsonLd]} />

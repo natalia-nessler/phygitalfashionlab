@@ -1,0 +1,140 @@
+/* Visual Bakery — one reel, three projects. */
+.studio-case .case-cover-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+}
+.studio-case .case-heading h1 { font-size: 9.2cqi }
+html[lang="ru"] .studio-case .case-heading h1 { --display-widen: 1.08 }
+html[lang="ru"] .studio-case .case-intro .display {
+  --display-widen: 1;
+  font-size: min(9.4cqi, 4.65rem);
+}
+.studio-role {
+  max-width: 45ch;
+  margin-top: clamp(18px, 2vw, 30px);
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.reel-cover {
+  display: block;
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: center;
+}
+.reel-poster { display: block; position: relative }
+.reel-poster img { width: 100%; height: auto }
+.reel-play, .reel-chapter {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  gap: 12px;
+}
+.reel-play::before, .reel-chapter::before {
+  content: "";
+  width: 12px;
+  height: 14px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: currentColor;
+}
+.reel-play {
+  position: absolute;
+  inset: 0;
+  height: fit-content;
+  margin: auto;
+  padding: 18px 24px;
+  background: var(--milk);
+  color: var(--ink);
+  box-shadow: 0 2px 24px #11132622;
+  transition: background .25s;
+}
+.reel-cover .media-label { color: var(--blush) }
+.reel-cover:is(:hover,:focus-visible) .reel-play { background: var(--blush) }
+.studio-case .reel-cover:is(:hover,:focus-visible) .media-label { color: var(--milk) }
+.reel-chapter {
+  color: var(--link);
+  margin-top: 14px;
+  padding-block: 8px;
+  border-bottom: 1px solid currentColor;
+}
+.reel-chapter span { margin-left: 8px }
+.reel-chapter:is(:hover,:focus-visible) { color: var(--ink) }
+.studio-case .case-intro .eyebrow span {
+  border-left: 1px solid var(--accent);
+  padding-left: 12px;
+  color: var(--muted);
+}
+.blouse { background: var(--powder) }
+.accessories { background: var(--milk) }
+.hockey { background: var(--paper) }
+.studio-grid {
+  display: grid;
+  gap: clamp(28px, 3.8vw, 60px) var(--pair-gap);
+}
+.blouse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.accessory-grid { grid-template-columns: minmax(0, 1.357fr) minmax(0, 1fr) }
+.hoodie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.hoodie-loop video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.studio-case a:is(:hover,:focus-visible) .media-label,
+.studio-grid button:is(:hover,:focus-visible) { color: var(--link) }
+.colorways { margin-top: clamp(26px, 3.1vw, 48px) }
+.studio-viewer {
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: var(--ink);
+  color: var(--milk);
+}
+.studio-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) }
+#reel-player video { width: 100%; height: 100%; background: #000; object-fit: contain }
+
+.blouse-grid .object-stage { background: #000 }
+.accessory-grid .object-stage {
+  background: radial-gradient(circle at 50% 42%, #e4e4e4, #cdcdcd 45%, #a8a8a8);
+}
+@media (min-width: 761px) and (max-width: 1080px), (max-width: 360px) {
+  .blouse-grid .is-ready [role="status"] { display: none }
+}
+@media (min-width: 761px) {
+  .hoodie-loop video, .hoodie-grid .object-stage img {
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: #fefdf9;
+  }
+  .hoodie-loop video { background: #fefdfb }
+}
+@media (max-width: 1000px) {
+  .studio-case .case-credits { grid-template-columns: 1fr 1.2fr auto }
+  .media-label { gap: 6px; letter-spacing: .01em }
+  .studio-case .case-intro .eyebrow, .reel-cover .media-label { font-size: .62rem }
+  .studio-case .case-intro .eyebrow { gap: 8px }
+  .studio-case .case-intro .eyebrow span { padding-left: 8px }
+}
+@media (max-width: 760px) {
+  .studio-grid { grid-template-columns: minmax(0, 1fr); gap: 16px }
+  .accessory-grid .object-card { margin-bottom: 16px }
+  .studio-grid .media-label { font-size: .69rem }
+  .studio-viewer .mono { font-size: .62rem }
+  .studio-viewer .viewer-tools { gap: 12px; padding-block: 3px }
+  .studio-viewer .close { gap: 8px }
+}
+@media (max-width: 640px) {
+  .studio-case .case-cover-grid { grid-template-columns: minmax(0, 1fr) }
+  .reel-cover { grid-area: auto; margin-bottom: -12px }
+}
+@media (max-width: 340px) {
+  html[lang="ru"] .studio-case .case-intro .eyebrow {
+    letter-spacing: 0;
+    gap: 6px;
+  }
+  html[lang="ru"] .studio-case .case-intro .eyebrow span { padding-left: 6px }
+}
+@media (max-width: 360px), (min-width: 641px) and (max-width: 760px) {
+  .studio-case .case-intro .eyebrow, .reel-cover .media-label { font-size: .56rem }
+  .reel-play { font-size: .65rem; padding: 16px }
+}

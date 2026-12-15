@@ -1,7 +1,5 @@
 ---
-// English page: https://phygitalfashionlab.com/
-import Home from '../components/Home.astro';
+import Site from '../components/site/Site.astro';
 import { en } from '../content/en';
-import { alternates } from '../content/alternates';
 ---
-<Home t={en} path="/" alternates={alternates} />
+<Site lang="en" page="index" jsonLd={[en.jsonLd]} />

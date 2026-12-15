@@ -1,9 +1,12 @@
 ---
-// <head> of every page: meta tags, structured data (JSON-LD), fonts, global styles and scripts.
-import '../styles/global.css';
+// Metadata and the selected local styles and scripts for each page.
 
 interface Props {
-  editorial?: boolean;
+  bodyClass?: string;
+  service?: string;
+  styles: string[];
+  scripts: string[];
+  isHome: boolean;
   lang: string;
   /** Open Graph locale, e.g. en_US */
   locale: string;
@@ -18,7 +21,7 @@ interface Props {
   /** Link preview image (absolute path on the site); defaults to the site card */
   ogImage?: { src: string; width: number; height: number };
 }
-const { editorial = false, lang, locale, title, description, path, alternates = [], jsonLd = [], ogImage } = Astro.props;
+const { bodyClass, service, styles, scripts, isHome, lang, locale, title, description, path, alternates = [], jsonLd = [], ogImage } = Astro.props;
 const url = new URL(path, Astro.site);
 const shareCard = ogImage ?? {
   src: lang === 'ru' ? '/img/share-phygital-fashion-lab-ru.png' : '/img/share-phygital-fashion-lab-en.png',
@@ -32,6 +35,7 @@ const shareImageUrl = new URL(shareCard.src, Astro.site);
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content={isHome ? '#f6eee8' : '#1e213d'} />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
@@ -49,23 +53,15 @@ const shareImageUrl = new URL(shareCard.src, Astro.site);
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={shareImageUrl} />
   <meta name="twitter:image:alt" content={title} />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/icon-48.png?v=3" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+  {isHome && <link rel="preload" href="/site/assets/shirt.webp" as="image" />}
+  {styles.map(name => <link rel="stylesheet" href={`/site/${name}.css`} />)}
+  {scripts.map(name => <script is:inline defer src={`/site/${name}.js`}></script>)}
   {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block, null, 2)} />)}
 </head>
-<body class={editorial ? 'editorial-page' : undefined}>
+<body class={bodyClass} data-project-service={service}>
   <slot />
-  <script>
-    import { initUi } from '../scripts/ui.js';
-    import { initStitches } from '../scripts/stitch.js';
-    if (!document.body.classList.contains('editorial-page')) {
-      initUi();
-      initStitches();
-    }
-  </script>
 </body>
 </html>

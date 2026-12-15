@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import en from './en.json';
+import ru from './ru.json';
+import icons from './icons.html?raw';
+
+interface Props {
+  lang: 'en' | 'ru';
+  page: keyof typeof en;
+  service?: string;
+  ogImage?: { src: string; width: number; height: number };
+  jsonLd?: Record<string, unknown>[];
+}
+const { lang, page, service, ogImage, jsonLd = [] } = Astro.props;
+const russian = lang === 'ru';
+const meta = (russian ? ru : en)[page];
+const home = page === 'index';
+const project = Boolean(service);
+const hasServices = page !== 'contact' && page !== 'about';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const english = path.replace(/^\/ru\//, '/');
+const translated = '/ru' + english;
+const other = russian ? 'en' : 'ru';
+const alternate = russian ? english : translated;
+const alternates = [
+  { lang: 'en', path: english }, { lang: 'ru', path: translated }, { lang: 'x-default', path: english }
+];
+const fragments = import.meta.glob('./*/*.html', { query: '?raw', import: 'default', eager: true });
+function fragment(name: string) {
+  const content = fragments[`./${lang}/${name}.html`];
+  if (typeof content !== 'string') throw new Error(`Missing page content: ${lang}/${name}`);
+  return content;
+}
+const content = fragment(page);
+const bodyClass = home ? undefined : project || page === 'our-work' ? 'portfolio-page' : page + '-page';
+const styles = ['assets/fonts', 'home'];
+if (russian) styles.push('home-ru');
+if (!home) styles.push('services-page');
+const scripts = ['service-dialogs'];
+if (hasServices) scripts.unshift(russian ? 'services-ru' : 'services');
+if (project) {
+  styles.push('project');
+  scripts.push('project');
+  if (page === 'visual-bakery-showreel' || page === 'custom-avatars') {
+    styles.push('project-media');
+    scripts.push('project-media');
+  }
+  if (page === 'visual-bakery-showreel') {
+    styles.push('visual-bakery');
+    scripts.push('visual-bakery');
+  }
+  if (page === 'custom-avatars') {
+    styles.push(page);
+    scripts.push(page);
+  }
+  if (page === 'sketch-to-technical-design') styles.push(page);
+} else {
+  if (home) scripts.push('home');
+  if (page !== 'services' && !home) styles.push(page);
+  if (page === 'our-work') scripts.push('our-work');
+  if (page === 'about') scripts.push('process-reviews');
+  if (!home && page !== 'contact') scripts.push('service-stack');
+}
+const data = [...jsonLd];
+if (page === 'services') {
+  // Keep the search snippets in sync with the actual questions and answers.
+  const mainEntity = [...content.matchAll(/<details>\s*<summary>(.*?)<\/summary>([\s\S]*?)<\/details>/g)]
+    .map(([, name, answer]) => ({
+      '@type': 'Question', name,
+      acceptedAnswer: { '@type': 'Answer', text: answer.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }
+    }));
+  data.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity });
+}
+const root = russian ? '/ru/' : '/';
+const start = home ? '#home' : root;
+const links = [
+  [start, russian ? 'Главная' : 'Home', 'index'],
+  [root + 'services/', russian ? 'Услуги' : 'Services', 'services'],
+  [root + 'portfolio/', russian ? 'Проекты' : 'Projects', 'our-work'],
+  [root + 'about/', russian ? 'О нас' : 'About Us', 'about'],
+  [root + 'contact/', russian ? 'Контакты' : 'Contact', 'contact']
+];
+const current = (key: string) => key === page ? 'page' : project && key === 'our-work' ? 'location' : undefined;
+const contact = russian ? 'Написать нам' : 'Get in touch';
+const close = russian ? 'Закрыть' : 'Close';
+const language = russian ? 'Английская версия' : 'Русская версия';
+---
+<Base {lang} locale={russian ? 'ru_RU' : 'en_US'} {...meta} {path} {alternates} {ogImage}
+  isHome={home} {bodyClass} {service} {styles} {scripts} jsonLd={data}>
+  <Fragment set:html={icons} />
+  <a class="skip" href="#main">{russian ? 'К основному содержимому' : 'Skip to content'}</a>
+  <header id="site-header">
+    <div class="wrap bar">
+      <a class="brand" href={start} aria-label={russian ? 'Phygital Fashion Lab, главная' : 'Phygital Fashion Lab home'}><strong>Phygital</strong><span>Fashion Lab</span></a>
+      <nav class="navigation mono" aria-label={russian ? 'Основная навигация' : 'Main'}>
+        {links.map(([href, label, key]) => <a href={href} aria-current={current(key)}>{label}</a>)}
+      </nav>
+      <div class="utilities mono">
+        <a class="language" href={alternate} lang={other} hreflang={other} aria-label={language}>{other.toUpperCase()}</a>
+        <a class="header-contact" href="#contact">{contact}</a>
+        <button id="menu-button" aria-label={russian ? 'Открыть меню' : 'Open menu'} aria-controls="menu" aria-haspopup="dialog"><span>{russian ? 'Меню' : 'Menu'}</span><i></i></button>
+      </div>
+    </div>
+  </header>
+  <dialog id="menu" aria-label={russian ? 'Меню сайта' : 'Site menu'}>
+    <div class="wrap">
+      <div class="bar">
+        <a href={start} class="brand"><strong>Phygital</strong><span>Fashion Lab</span></a>
+        <button class="close mono" data-close>{close} <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="menu-content">
+        <nav class="menu-links" aria-label={russian ? 'Все разделы' : 'All sections'}>
+          {links.map(([href, label, key]) => <a href={href} aria-current={current(key)}>{label}</a>)}
+        </nav>
+      </div>
+      <div class="menu-foot mono"><a href="#contact">{contact}</a><a href={alternate} lang={other} hreflang={other} aria-label={language}>{russian ? 'EN' : 'Русский'}</a></div>
+    </div>
+  </dialog>
+  <main id="main">
+    <Fragment set:html={content} />
+    {page !== 'contact' && <Fragment set:html={fragment('get-in-touch')} />}
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="signature" aria-hidden="true">Phygital Fashion Lab</div>
+      <div class="footline mono"><span>© 2026 Phygital Fashion Lab</span><a href={home ? '#home' : '#top'}>{russian ? 'Наверх' : 'Back to top'} <i class="arrow top"></i></a></div>
+    </div>
+  </footer>
+  {hasServices && <dialog id="service-info" aria-labelledby="service-heading">
+    <div class="detail-bar"><span class="eyebrow mono">{russian ? 'Об услуге' : 'Service details'}</span><button class="close mono" data-close>{close} <span aria-hidden="true">×</span></button></div>
+    <div id="detail-content"></div>
+  </dialog>}
+  {project && <dialog id="project-viewer" aria-label={russian ? 'Изображение проекта' : 'Project image'}>
+    <div class="viewer-tools">
+      <button type="button" class="mono" data-zoom>{russian ? 'Увеличить' : 'Zoom in'}</button>
+      <button type="button" class="close mono" autofocus>{close} <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="viewer-canvas"><img alt="" /></div>
+  </dialog>}
+  {page === 'visual-bakery-showreel' && <Fragment set:html={fragment('reel')} />}
+</Base>

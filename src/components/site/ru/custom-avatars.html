@@ -1,0 +1,180 @@
+<article class="case avatar-guide" aria-labelledby="case-title">
+  <header class="case-cover" id="top">
+    <div class="wrap case-cover-grid">
+      <a class="case-back mono" href="/ru/portfolio/"><i class="arrow back" aria-hidden="true"></i> Все проекты</a>
+      <div class="case-heading">
+        <p class="eyebrow mono">3D-примерка · CLO3D / Style3D</p>
+        <h1 id="case-title">Индивидуальный<br>3D-аватар</h1>
+        <p class="avatar-lead">Индивидуальный аватар повторяет фигуру модели или заказчика. На нём можно проверить посадку изделия в CLO3D или Style3D ещё до пошива первого образца.</p>
+      </div>
+      <figure class="avatar-example" data-video-loop>
+        <video controls muted loop playsinline width="2142" height="1440" preload="none" poster="/site/assets/cover-custom-avatars.jpg" src="/video/custom-avatars-example.mp4" aria-label="Фотографии фигуры с 4 сторон и созданный по ним 3D-аватар"></video>
+        <figcaption class="media-label mono">3D-аватар по 4 фото <button type="button" class="mono" hidden>Смотреть</button></figcaption>
+      </figure>
+      <nav class="avatar-links mono" aria-label="На этой странице">
+        <a href="#compare">Выбор аватара <i class="arrow down" aria-hidden="true"></i></a>
+        <a href="#process">Этапы работы <i class="arrow down" aria-hidden="true"></i></a>
+        <a href="#guide">Памятка <i class="arrow down" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="case-step avatar-compare" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="case-intro">
+        <div>
+          <p class="eyebrow mono">Выбор аватара</p>
+          <h2 class="display" id="compare-title">Три типа<br>аватаров</h2>
+        </div>
+        <p>В основе всех трёх аватаров — фигура одного человека. Сравните, насколько точно они передают её особенности и что можно изменить в каждом из них.</p>
+      </div>
+      <div class="compare-tools" hidden>
+        <div class="view-options mono" role="group" aria-label="Режим просмотра">
+          <button type="button" data-view="model" aria-pressed="true">3D-модели</button>
+          <button type="button" data-view="mesh" aria-pressed="false">Сетки</button>
+        </div>
+        <p class="comparison-note" id="mesh-note" hidden>Сетка персонального аватара настолько плотная, что фигура кажется чёрной. Для просмотра в 3D на сайте мы упростили сетку.</p>
+        <div class="type-options mono" role="group" aria-label="Выберите тип аватара">
+          <button type="button" aria-controls="for-brands" aria-pressed="true">Для бренда</button>
+          <button type="button" aria-controls="personal" aria-pressed="false">Персональный</button>
+          <button type="button" aria-controls="universal" aria-pressed="false">Универсальный</button>
+        </div>
+      </div>
+      <div class="avatar-types">
+        <section id="for-brands" class="avatar-type" aria-labelledby="for-brands-heading">
+          <div class="type-heading">
+            <p class="mono"><span>01</span> <span><span class="avatar-sr">Программы </span>CLO3D и Style3D</span></p>
+            <h3 id="for-brands-heading">Аватар для бренда</h3>
+          </div>
+          <figure aria-label="Как выглядит" class="object-card" data-item="for-brands" data-name="Аватар для бренда в 3D" data-orbit="0deg 90deg auto" data-model="/models/avatar-for-brands.glb">
+            <div class="object-stage">
+              <img src="/img/poster-avatar-for-brands.jpg" width="1080" height="1920" alt="Аватар для бренда, вид спереди" loading="lazy">
+            </div>
+            <figcaption class="media-label mono">
+              <button type="button" class="object-cover" aria-label="Покрутить в 3D — Аватар для бренда">
+                <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+                Покрутить в 3D
+              </button>
+              <span role="status"></span>
+              <button type="button" data-reset hidden>Сбросить вид</button>
+            </figcaption>
+          </figure>
+          <a class="case-image mesh" href="/site/assets/custom-avatars/mesh-for-brands.jpg" aria-label="Увеличить сетку — Аватар для бренда">
+            <img src="/site/assets/custom-avatars/mesh-for-brands.jpg" width="1080" height="1920" alt="Сетка аватара для бренда: ровная лёгкая сетка стандартного аватара CLO3D" loading="lazy">
+            <span class="media-label mono">Сетка</span>
+          </a>
+          <dl class="type-details">
+            <div><dt class="mono">Рекомендуется для</dt><dd>Аватара бренда на основе фигуры модели</dd></div>
+            <div><dt class="mono">Точность</dt><dd>Есть погрешности: программа подстраивает фигуру под свой стандартный аватар</dd></div>
+            <div><dt class="mono">Симметрия</dt><dd>Почти симметричный</dd></div>
+            <div><dt class="mono">Вес файла</dt><dd>Лёгкий</dd></div>
+            <div><dt class="mono">Текстуры, причёска, обувь</dt><dd>Меняются свободно, как у стандартного аватара CLO3D / Style3D</dd></div>
+          </dl>
+        </section>
+        <section id="personal" class="avatar-type" aria-labelledby="personal-heading">
+          <div class="type-heading">
+            <p class="mono"><span>02</span> <span><span class="avatar-sr">Программы </span>CLO3D</span></p>
+            <h3 id="personal-heading">Персональный аватар</h3>
+          </div>
+          <figure aria-label="Как выглядит" class="object-card" data-item="personal" data-name="Персональный аватар в 3D" data-orbit="0deg 90deg auto" data-model="/models/avatar-personal.glb">
+            <div class="object-stage">
+              <img src="/img/poster-avatar-personal.jpg" width="1080" height="1920" alt="Персональный аватар, вид спереди" loading="lazy">
+            </div>
+            <figcaption class="media-label mono">
+              <button type="button" class="object-cover" aria-label="Покрутить в 3D — Персональный аватар">
+                <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+                Покрутить в 3D
+              </button>
+              <span role="status"></span>
+              <button type="button" data-reset hidden>Сбросить вид</button>
+            </figcaption>
+          </figure>
+          <a class="case-image mesh" href="/site/assets/custom-avatars/mesh-personal.jpg" aria-label="Увеличить сетку — Персональный аватар">
+            <img src="/site/assets/custom-avatars/mesh-personal.jpg" width="1080" height="1920" alt="Сетка персонального аватара: настолько плотная, что фигура выглядит чёрной" loading="lazy">
+            <span class="media-label mono">Сетка</span>
+          </a>
+          <dl class="type-details">
+            <div><dt class="mono">Рекомендуется для</dt><dd>Индивидуального пошива</dd></div>
+            <div><dt class="mono">Точность</dt><dd>Самый точный</dd></div>
+            <div><dt class="mono">Симметрия</dt><dd>Асимметричный, соответствует фигуре человека</dd></div>
+            <div><dt class="mono">Вес файла</dt><dd>Тяжёлый (нужен мощный компьютер)</dd></div>
+            <div><dt class="mono">Текстуры, причёска, обувь</dt><dd>—</dd></div>
+          </dl>
+        </section>
+        <section id="universal" class="avatar-type" aria-labelledby="universal-heading">
+          <div class="type-heading">
+            <p class="mono"><span>03</span> <span><span class="avatar-sr">Программы </span>CLO3D</span></p>
+            <h3 id="universal-heading">Универсальный аватар</h3>
+          </div>
+          <figure aria-label="Как выглядит" class="object-card" data-item="universal" data-name="Универсальный аватар в 3D" data-orbit="0deg 90deg auto" data-model="/models/avatar-universal.glb">
+            <div class="object-stage">
+              <img src="/img/poster-avatar-universal.jpg" width="1080" height="1920" alt="Универсальный аватар, вид спереди" loading="lazy">
+            </div>
+            <figcaption class="media-label mono">
+              <button type="button" class="object-cover" aria-label="Покрутить в 3D — Универсальный аватар">
+                <svg width="23" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+                Покрутить в 3D
+              </button>
+              <span role="status"></span>
+              <button type="button" data-reset hidden>Сбросить вид</button>
+            </figcaption>
+          </figure>
+          <a class="case-image mesh" href="/site/assets/custom-avatars/mesh-universal.jpg" aria-label="Увеличить сетку — Универсальный аватар">
+            <img src="/site/assets/custom-avatars/mesh-universal.jpg" width="1080" height="1920" alt="Сетка универсального аватара: лёгкая ровная сетка" loading="lazy">
+            <span class="media-label mono">Сетка</span>
+          </a>
+          <dl class="type-details">
+            <div><dt class="mono">Рекомендуется для</dt><dd>Обоих случаев</dd></div>
+            <div><dt class="mono">Точность</dt><dd>Точное тело; голова, кисти и стопы стандартные</dd></div>
+            <div><dt class="mono">Симметрия</dt><dd>На выбор: симметричный или асимметричный</dd></div>
+            <div><dt class="mono">Вес файла</dt><dd>Лёгкий</dd></div>
+            <div><dt class="mono">Текстуры, причёска, обувь</dt><dd>—</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-step avatar-process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="case-intro">
+        <div>
+          <p class="eyebrow mono">Этапы работы</p>
+          <h2 class="display" id="process-title">Как это<br>работает</h2>
+        </div>
+        <p>Для начала нужен 3D-скан фигуры или 4 фото и мерки. Формат файла согласуем заранее с учётом программы, в которой вы работаете.</p>
+      </div>
+      <ol class="avatar-steps">
+        <li><h3>Выбор типа аватара</h3><p>Расскажите, на чью фигуру вы будете примерять одежду и в какой программе работаете. Мы поможем выбрать подходящий тип аватара.</p></li>
+        <li><h3>Фотографии или скан</h3><p>Пришлите готовый 3D-скан или сделайте 4 фото и снимите 7 контрольных мерок по <a href="#guide">памятке</a>.</p></li>
+        <li><h3>Подготовка скана</h3><p>Создаём 3D-скан по фотографиям с помощью ИИ или обрабатываем ваш скан. Затем сверяем его с мерками.</p></li>
+        <li><h3>Создание аватара</h3><p>По скану создаём аватар выбранного типа. Для универсального аватара вы можете выбрать, сохранять ли естественную асимметрию фигуры.</p></li>
+        <li><h3>Проверка и передача</h3><p>Ещё раз сверяем мерки, согласовываем с вами аватар и передаём файл в выбранном формате.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="case-step avatar-prep" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="prep-layout">
+        <div class="prep-copy">
+          <p class="eyebrow mono">Подготовка к съёмке</p>
+          <h2 class="display" id="guide-title">Памятка<br>по съёмке<br>и меркам</h2>
+          <p>В памятке показано, как установить камеру, какую позу принять и как правильно снять мерки.</p>
+          <dl class="prep-list">
+            <div><dt>4 фото</dt><dd>Спереди, сзади, слева и справа</dd></div>
+            <div><dt>7 измерений</dt><dd>Рост, обхват груди, обхват под грудью, обхват талии, бёдер, плеча и бедра</dd></div>
+          </dl>
+          <a class="btn" href="/files/avatar-photo-guide-ru.pdf" download="avatar-photo-guide-ru.pdf" target="_blank" rel="noopener">Скачать памятку (PDF) <i class="arrow down" aria-hidden="true"></i></a>
+        </div>
+        <a class="case-image guide-sheet" href="/site/assets/custom-avatars/photo-guide-ru.jpg" aria-label="Увеличить памятку по съёмке и снятию мерок">
+          <img src="/site/assets/custom-avatars/photo-guide-ru.jpg" width="2007" height="2944" loading="lazy" alt="Памятка для создания 3D-аватара с 4 ракурсами для фотографий и схемой снятия мерок">
+        </a>
+      </div>
+      <div class="case-actions">
+        <a class="case-back mono" href="/ru/portfolio/"><i class="arrow back" aria-hidden="true"></i> Все проекты</a>
+        <button type="button" class="btn primary" data-service="avatars" aria-haspopup="dialog" aria-controls="service-info">Заказать услугу <i class="arrow" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </section>
+</article>
