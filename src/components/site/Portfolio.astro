@@ -1,0 +1,67 @@
+---
+import { specialists, type Specialist } from '../../portfolio/specialists';
+
+interface Props {
+  lang: 'en' | 'ru';
+  specialist?: Specialist;
+  studioTitle: string;
+  content: string;
+}
+const { lang, specialist, studioTitle, content } = Astro.props;
+const ru = lang === 'ru';
+const studioIntro = ru
+  ? 'Показываем, как мы готовим изделия к пошиву и воссоздаём одежду и аксессуары в 3D.'
+  : 'See how we develop garments for production and recreate clothing and accessories in 3D.';
+const noResults = ru ? 'По этой услуге пока нет опубликованных проектов.' : 'No projects match this selection.';
+const services = [
+  ['', ru ? 'Все' : 'All'],
+  ['pattern', ru ? 'Лекала' : '3D patterns'],
+  ['fitting', ru ? '3D-примерка' : '3D fitting'],
+  ['visual', ru ? '3D-визуализация' : '3D visualization'],
+  ['avatars', ru ? 'Аватары' : 'Custom avatars'],
+  ['brief', ru ? 'Технические эскизы' : 'Technical design'],
+  ['techdoc', ru ? 'Технологическая документация' : 'Technical documentation'],
+];
+
+// Match the initial HTML to the shared URL, even before the filters load.
+// Keep the other cards available for "All" and switching authors without a reload.
+let visible = 0;
+const listing = content.replace(/data-specialist="([^"]+)"/g, (attr, authors: string) => {
+  if (specialist && !authors.split(' ').includes(specialist.id)) return attr + ' hidden';
+  visible++;
+  return attr;
+});
+---
+<section class="catalog-hero" id="top" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <h1 id="catalog-title">{ru ? 'Проекты' : 'Projects'}</h1>
+    <p class="catalog-intro" data-studio-intro={studioIntro}>{specialist?.[lang].intro || studioIntro}</p>
+  </div>
+</section>
+<section id="projects" aria-labelledby="projects-heading">
+  <div class="project-index">
+    <div class="wrap">
+      <h2 class="display" id="projects-heading">{ru ? 'Проекты и кейсы' : 'Projects & case studies'}</h2>
+      <div id="filters" data-studio-title={studioTitle} hidden>
+        <div class="filter-row" role="group" aria-labelledby="specialist-label" data-filter="specialist">
+          <span class="mono" id="specialist-label">{ru ? 'Специалист' : 'Specialist'}</span>
+          <div class="options">
+            <button value="" data-slug="">{ru ? 'Все' : 'All'}</button>
+            {specialists.map(person => (
+              <button value={person.id} data-slug={person.slug} data-intro={person[lang].intro}
+                data-empty={person[lang].empty || undefined}>{person[lang].name}</button>
+            ))}
+          </div>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="service-label" data-filter="service">
+          <span class="mono" id="service-label">{ru ? 'Услуга' : 'Service'}</span>
+          <div class="options">
+            {services.map(([value, name]) => <button value={value}>{name}</button>)}
+          </div>
+        </div>
+      </div>
+      <p id="empty-work" role="status" data-no-results={noResults} hidden={visible > 0}>{specialist?.[lang].empty || noResults}</p>
+    </div>
+  </div>
+  <Fragment set:html={listing} />
+</section>

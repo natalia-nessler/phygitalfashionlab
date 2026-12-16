@@ -58,7 +58,7 @@ const shareImageUrl = new URL(shareCard.src, Astro.site);
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
   {isHome && <link rel="preload" href="/site/assets/shirt.webp" as="image" />}
   {styles.map(name => <link rel="stylesheet" href={`/site/${name}.css`} />)}
-  {scripts.map(name => <script is:inline defer src={`/site/${name}.js`}></script>)}
+  {scripts.map(name => <script is:inline defer src={`/site/${name}.js${name === 'our-work' ? '?v=2' : ''}`}></script>)}
   {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block, null, 2)} />)}
 </head>
 <body class={bodyClass} data-project-service={service}>

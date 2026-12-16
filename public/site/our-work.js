@@ -3,19 +3,48 @@
   const groups = filters.querySelectorAll('[data-filter]');
   const cards = [...document.querySelectorAll('.service-spread')];
   const empty = document.querySelector('#empty-work');
-  const emptyMessage = empty.textContent;
+  const emptyMessage = empty.dataset.noResults || empty.textContent;
   const languages = document.querySelectorAll('a[hreflang]');
   const intro = document.querySelector('.catalog-intro');
-  const studioIntro = intro.textContent;
-  const studioTitle = document.title;
+  const studioIntro = intro.dataset.studioIntro || intro.textContent;
+  const studioTitle = filters.dataset.studioTitle || document.title;
+  const russian = document.documentElement.lang === 'ru';
+  const authors = [...filters.querySelectorAll('[data-filter="specialist"] button')];
+  // The previous gallery HTML can still be in the browser's cache after rollout.
+  if (!authors[0].hasAttribute('data-slug')) {
+    for (const button of authors) {
+      button.dataset.slug = { natalia: 'natalia-nessler', polina: 'polina-kosareva' }[button.value] || '';
+    }
+  }
+  const pathFor = (button, ru) => {
+    const slug = button.dataset.slug;
+    return (ru ? '/ru' : '') + '/portfolio/' + (slug ? slug + '/' : '');
+  };
+
+  function currentAuthor() {
+    const url = new URL(location.href);
+    const path = url.pathname.replace(/\/?$/, '/');
+    let author = authors.find(button => pathFor(button, russian) === path) || authors[0];
+    // Rewrite old shared URLs in place, keeping service, tracking parameters and anchors.
+    if (url.searchParams.has('specialist')) {
+      const old = authors.find(button => button.value === url.searchParams.get('specialist'));
+      if (!author.value && old) author = old;
+      url.pathname = pathFor(author, russian);
+      url.searchParams.delete('specialist');
+      history.replaceState(history.state, '', url);
+    }
+    return author;
+  }
 
   function render() {
+    const author = currentAuthor();
     const params = new URLSearchParams(location.search);
     const selected = {};
     for (const group of groups) {
       const key = group.dataset.filter;
       const buttons = [...group.querySelectorAll('button')];
-      const active = buttons.find(button => button.value === params.get(key)) || buttons[0];
+      const active = key === 'specialist' ? author
+        : buttons.find(button => button.value === params.get(key)) || buttons[0];
       selected[key] = active;
       for (const button of buttons) button.setAttribute('aria-pressed', button === active);
     }
@@ -35,7 +64,7 @@
     }
     empty.hidden = results.length > 0;
     empty.textContent = byAuthor.length ? emptyMessage : selected.specialist.dataset.empty || emptyMessage;
-    for (const link of languages) link.search = location.search;
+    for (const link of languages) link.href = pathFor(author, !russian) + location.search;
     filters.hidden = false;
   }
 
@@ -45,7 +74,8 @@
     const key = button.closest('[data-filter]').dataset.filter;
     const url = new URL(location.href);
     url.hash = '';
-    if (button.value) url.searchParams.set(key, button.value);
+    if (key === 'specialist') url.pathname = pathFor(button, russian);
+    else if (button.value) url.searchParams.set(key, button.value);
     else url.searchParams.delete(key);
     try {
       history.pushState(null, '', url);

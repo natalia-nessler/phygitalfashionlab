@@ -1,10 +1,15 @@
 ---
 // English project pages: /portfolio/<slug>/
 import CasePage from '../../components/portfolio/CasePage.astro';
+import Site from '../../components/site/Site.astro';
 import { projects } from '../../portfolio';
+import { specialistPaths } from '../../portfolio/specialists';
 export function getStaticPaths() {
-  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  const cases = projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return [...cases, ...specialistPaths()];
 }
-const { project } = Astro.props;
+const props = Astro.props;
 ---
-<CasePage project={project} lang="en" />
+{'specialist' in props
+  ? <Site lang="en" page="our-work" specialist={props.specialist} />
+  : <CasePage project={props.project} lang="en" />}

@@ -3,17 +3,25 @@ import Base from '../../layouts/Base.astro';
 import en from './en.json';
 import ru from './ru.json';
 import icons from './icons.html?raw';
+import Portfolio from './Portfolio.astro';
+import type { Specialist } from '../../portfolio/specialists';
 
 interface Props {
   lang: 'en' | 'ru';
   page: keyof typeof en;
+  specialist?: Specialist;
   service?: string;
   ogImage?: { src: string; width: number; height: number };
   jsonLd?: Record<string, unknown>[];
 }
-const { lang, page, service, ogImage, jsonLd = [] } = Astro.props;
+const { lang, page, specialist, service, ogImage, jsonLd = [] } = Astro.props;
 const russian = lang === 'ru';
-const meta = (russian ? ru : en)[page];
+const pageMeta = (russian ? ru : en)[page];
+const profile = specialist?.[lang];
+const meta = profile ? {
+  title: `${profile.name} — ${pageMeta.title}`,
+  description: profile.intro + ' · Phygital Fashion Lab',
+} : pageMeta;
 const home = page === 'index';
 const project = Boolean(service);
 const hasServices = page !== 'contact' && page !== 'about';
@@ -117,7 +125,9 @@ const language = russian ? 'Английская версия' : 'Русская
     </div>
   </dialog>
   <main id="main">
-    <Fragment set:html={content} />
+    {page === 'our-work'
+      ? <Portfolio {lang} {specialist} {content} studioTitle={pageMeta.title} />
+      : <Fragment set:html={content} />}
     {page !== 'contact' && <Fragment set:html={fragment('get-in-touch')} />}
   </main>
   <footer>
