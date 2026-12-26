@@ -4,8 +4,9 @@ import type { Project, CaseUi } from './types';
 import { phoenixJacket } from './phoenix-jacket';
 import { gazpromMediaDress } from './gazprom-media-dress';
 import { visualBakeryShowreel } from './visual-bakery-showreel';
+import { jackets } from './jackets';
 
-export const projects: Project[] = [phoenixJacket, gazpromMediaDress, visualBakeryShowreel];
+export const projects: Project[] = [phoenixJacket, gazpromMediaDress, visualBakeryShowreel, jackets];
 
 export const caseUi: Record<'en' | 'ru', CaseUi> = {
   en: {

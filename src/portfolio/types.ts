@@ -49,6 +49,7 @@ export interface CaseCopy {
   cover?: { img: ImageMetadata; alt: string };
   /** Link preview picture (1200×630, in public/), e.g. '/img/og-phoenix-jacket-en.jpg' */
   ogImage?: string;
+  ogSize?: { width: number; height: number };
   blocks: Block[];
 }
 

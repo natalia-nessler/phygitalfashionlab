@@ -15,6 +15,7 @@ const c = project[lang] as CaseCopy;
 const ui = caseUi[lang];
 const entries = {
   '3d-patterns-phoenix-jacket': ['phoenix-jacket', 'pattern'],
+  '3d-pattern-drafting-jackets': ['jackets', 'pattern'],
   '3d-fitting-gazprom-media-dress': ['gazprom-media-dress', 'fitting'],
   '3d-visualization-cgi-showreel': ['visual-bakery-showreel', 'visual'],
   'custom-avatars': ['custom-avatars', 'avatars'],
@@ -29,7 +30,7 @@ const path = project.path?.[lang] ?? casePath(lang, project.slug);
 const videos = c.blocks.flatMap((b) => (b.kind === 'steps' ? b.steps.flatMap((st) => (Array.isArray(st.media) ? st.media : [st.media])) : b.kind === 'result' ? b.media : []))
   .filter((m): m is Extract<MediaRef, { kind: 'video' }> => m.kind === 'video');
 const pageUrl = new URL(path, site).href;
-const ogImage = c.ogImage ? { src: c.ogImage, width: 1200, height: 630 } : undefined;
+const ogImage = c.ogImage ? { src: c.ogImage, width: 1200, height: 630, ...c.ogSize } : undefined;
 
 const jsonLd = [
   {
