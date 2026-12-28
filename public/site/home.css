@@ -170,6 +170,7 @@ h1 .subline { font-size:.545em; letter-spacing:-.02em; margin-top:.28em; line-he
 .dress { align-self:flex-end; margin-bottom:4vh }
 .showreel { width:clamp(370px,76vh,735px) }
 .avatar { width:clamp(330px,57vh,590px); align-self:flex-start; margin-top:6vh }
+.project.avatar .frame { background:#e4dcd7 }
 .technical-drawing { width:clamp(370px,80vh,760px); align-self:flex-end; margin-bottom:10vh }
 .caption { display:flex; align-items:flex-start; justify-content:space-between; gap:12px }
 .caption h3 { font:500 .77rem/1.35 var(--mono); letter-spacing:.02em; text-transform:uppercase }

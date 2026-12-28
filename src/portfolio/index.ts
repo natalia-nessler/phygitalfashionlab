@@ -5,8 +5,9 @@ import { phoenixJacket } from './phoenix-jacket';
 import { gazpromMediaDress } from './gazprom-media-dress';
 import { visualBakeryShowreel } from './visual-bakery-showreel';
 import { jackets } from './jackets';
+import { dogAvatars } from './dog-avatars';
 
-export const projects: Project[] = [phoenixJacket, gazpromMediaDress, visualBakeryShowreel, jackets];
+export const projects: Project[] = [phoenixJacket, gazpromMediaDress, visualBakeryShowreel, jackets, dogAvatars];
 
 export const caseUi: Record<'en' | 'ru', CaseUi> = {
   en: {

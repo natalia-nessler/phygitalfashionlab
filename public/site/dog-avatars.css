@@ -1,0 +1,250 @@
+/* Keep the same columns and type scale as the other project covers. */
+.dog-avatars .case-cover { overflow: clip }
+.dog-avatars .case-cover-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  row-gap: clamp(26px, 3.2vw, 48px);
+}
+.dog-lead {
+  margin-top: clamp(20px, 2vw, 32px);
+  max-width: 42ch;
+  font-size: var(--copy-size);
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+.dog-cover {
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: center;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.08;
+}
+.dog-cover img {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
+/* Stagger the seven original renders, all looking to the right. */
+.dog-cover .dog-xxxl { height: 61.61%; top: -2.27%; left: 47.71%; z-index: 1 }
+.dog-cover .dog-xxl { height: 53.04%; top: 3.61%; left: -1.83%; z-index: 2 }
+.dog-cover .dog-l { height: 49.68%; top: 5.84%; left: 23.54%; z-index: 3 }
+.dog-cover .dog-xl { height: 47.46%; top: 41.72%; left: 69.59%; z-index: 4 }
+.dog-cover .dog-m { height: 54.12%; top: 50.94%; left: 19.09%; z-index: 5 }
+.dog-cover .dog-s { height: 40.29%; top: 55.66%; left: -1.78%; z-index: 6 }
+.dog-cover .dog-xs { height: 31.55%; top: 65.03%; left: 49.02%; z-index: 7 }
+
+.dog-sample { background: var(--powder) }
+.process-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  column-gap: var(--pair-gap);
+  margin-bottom: clamp(26px, 3.6vw, 58px);
+}
+.process-strip .case-image { aspect-ratio: 1.18 }
+.clo-views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #e4dcd7;
+}
+.clo-views a + a::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+.clo-views a:focus-visible { outline-offset: -3px }
+.reference-photo img { height: 100%; object-position: 64% 50% }
+.object-stage {
+  aspect-ratio: 1.52;
+  background: #e4dcd7;
+  overflow: hidden;
+}
+.object-stage img { height: 100%; object-fit: contain }
+.object-stage model-viewer { --progress-bar-color: var(--ink) }
+.object-card { scroll-margin-top: calc(var(--services-header) + 10px) }
+.object-card button:hover { color: var(--link) }
+.object-card:not(.is-ready):has([role="status"]:not(:empty)) .media-label { flex-wrap: wrap }
+.dog-downloads {
+  display: flex;
+  gap: var(--pair-gap);
+  margin-top: clamp(16px, 1.8vw, 28px);
+}
+.dog-downloads .btn { flex: 1; padding-inline: clamp(12px, 1.5vw, 24px); gap: 8px }
+.dog-downloads .btn:hover .arrow { transform: translateY(3px) rotate(90deg) }
+.sample-grid, .series-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--column-gap);
+  align-items: center;
+}
+.sample-stage, .collection-stage {
+  overflow: hidden;
+  scroll-margin-top: calc(var(--services-header) + 10px);
+}
+/* The CLO3D screenshots include extra empty space above the figure. */
+.sample-frame {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+.sample-frame img, .viewer-canvas .sample-frame img {
+  position: absolute;
+  width: 108%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -59%);
+}
+.sample-frame img[src$="L-1.png"] { width: 116%; transform: translate(-50%, -57.7%) }
+.viewer-canvas .sample-frame {
+  flex: none;
+  width: min(100%, 125dvh - 80px);
+  aspect-ratio: 1.25;
+  height: auto;
+  margin: auto;
+}
+.viewer-canvas .sample-frame img { width: 108% }
+.viewer-canvas .sample-frame img[src$="L-1.png"] { width: 116% }
+.viewer-canvas.magnified .sample-frame { width: var(--zoom-width) }
+.dog-avatars figcaption {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-size: clamp(.62rem, .8vw, .72rem);
+}
+.view-options { display: flex; gap: clamp(16px, 1.8vw, 28px) }
+.view-options button {
+  min-height: 44px;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+.view-options button:is(:hover, [aria-pressed="true"]) {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.sample-info { max-width: 31rem; padding-bottom: 48px }
+.sample-info h3 {
+  font: 800 clamp(1.45rem, 2.45vw, 2.45rem)/1.07 var(--display);
+  font-variation-settings: "wdth" 105;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  color: var(--title);
+  margin-bottom: 16px;
+}
+.sample-info p, .measurements, .size-guide table {
+  font-size: clamp(1rem, 1.26vw, 1.2rem);
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+.measurements { margin-block: clamp(16px, 2vw, 32px) }
+.measurements div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(8px, .75vw, 13px);
+}
+.measurements div:last-child { border-bottom: 1px solid var(--line) }
+.measurements dd { font-weight: 600 }
+.sample-info p + p { margin-top: 6px }
+
+.dog-series { background: var(--milk) }
+.collection-stage {
+  background: var(--ink);
+  aspect-ratio: 1.75;
+}
+.collection-stage img { height: 100%; object-fit: contain }
+.collection-stage.single img { width: auto; margin: auto }
+.size-guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.size-guide th, .size-guide td { padding: 0 6px; text-align: center }
+.size-guide thead th {
+  font: 500 clamp(.6rem,.8vw,.74rem)/1.48 var(--mono);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  color: var(--muted);
+  vertical-align: bottom;
+  padding-bottom: 14px;
+}
+.size-guide th:first-child { text-align: left; padding-left: 12px }
+.size-guide thead span { text-transform: none }
+.size-guide tbody tr { position: relative; border-block: 1px solid var(--line) }
+.size-guide tbody th { font-weight: 600; height: clamp(44px, 3.6vw, 54px) }
+.size-guide button::after { content: ""; position: absolute; inset: 0 }
+.size-guide tr:has(button:is(:focus-visible, [aria-pressed="true"])) {
+  background: var(--powder);
+  color: var(--link);
+}
+@media (hover: hover) {
+  .size-guide tr:has(button:hover) { color: var(--link) }
+}
+.size-guide button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px }
+.chart-note { color: var(--muted); font-size: .92rem; margin-top: 15px }
+.series-links {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(30px, 3.8vw, 58px);
+}
+.series-links .btn { text-align: center; text-wrap: balance }
+.series-links .btn:hover .arrow { transform: translate(3px, -3px) rotate(-45deg) }
+.dog-closing { padding-block: clamp(40px, 5vw, 80px) }
+.dog-closing p {
+  font-size: var(--copy-size);
+  max-width: 56ch;
+  text-wrap: pretty;
+  line-height: 1.44;
+}
+html[lang="ru"] .dog-closing p { max-width: 82ch; text-wrap: balance }
+.dog-closing .btn:hover .arrow { transform: translateY(3px) rotate(90deg) }
+.dog-avatars .case-step { scroll-margin-top: var(--services-header) }
+
+@media (max-width: 1000px) {
+  .dog-lead, .dog-closing p { font-size: 1rem }
+  html[lang="ru"] .dog-avatars .case-credits { grid-template-columns: auto auto auto }
+  .sample-grid, .series-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .sample-info { padding-bottom: 0 }
+  .object-stage { aspect-ratio: 1.08 }
+  .dog-downloads .btn { font-size: .62rem }
+  .size-guide th, .size-guide td { padding-inline: 3px }
+  .chart-note { font-size: .85rem }
+}
+@media (max-width: 760px) {
+  .sample-grid, .series-grid { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  .process-strip { grid-template-columns: minmax(0, 1fr); row-gap: 8px }
+  .process-strip .reference-photo { aspect-ratio: 1024 / 558 }
+  .object-stage { aspect-ratio: 1.35 }
+  .sample-info { max-width: none }
+  .sample-info p { max-width: 46ch }
+  .dog-avatars .case-credits { grid-template-columns: 1fr 1.25fr auto }
+  .dog-avatars .case-credits dd { font-size: .84rem }
+  .dog-avatars .case-credits dt { font-size: .57rem }
+  .dog-avatars .case-cover-grid { column-gap: 22px }
+}
+@media (max-width: 640px) {
+  .dog-avatars .case-cover-grid { grid-template-columns: minmax(0, 1fr); row-gap: 22px }
+  .dog-cover { grid-area: auto; width: min(94%, 440px); justify-self: center }
+}
+@media (max-width: 420px) {
+  .dog-avatars figcaption { font-size: .57rem; gap: 5px }
+  .view-options { gap: 15px }
+  .size-guide thead th { font-size: .55rem; letter-spacing: 0 }
+  .dog-downloads .btn { font-size: .57rem; gap: 4px; padding-inline: 9px }
+  .model-zoom button { width: 34px }
+}
+@media (max-width: 370px) {
+  html[lang="ru"] .view-options { gap: 10px; letter-spacing: 0 }
+  html[lang="ru"] #current-size { text-align: right }
+}

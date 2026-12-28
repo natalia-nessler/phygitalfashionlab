@@ -34,12 +34,17 @@ const alternates = [
   { lang: 'en', path: english }, { lang: 'ru', path: translated }, { lang: 'x-default', path: english }
 ];
 const fragments = import.meta.glob('./*/*.html', { query: '?raw', import: 'default', eager: true });
-function fragment(name: string) {
-  const content = fragments[`./${lang}/${name}.html`];
-  if (typeof content !== 'string') throw new Error(`Missing page content: ${lang}/${name}`);
+function fragment(name: string, language = lang) {
+  const content = fragments[`./${language}/${name}.html`];
+  if (typeof content !== 'string') throw new Error(`Missing page content: ${language}/${name}`);
   return content;
 }
-const content = fragment(page);
+let content = fragment(page);
+if (page === 'jackets') {
+  // Render the approved text in the page itself. Only the sizing reference needs JS.
+  content = content.replace('<!-- jacket-method -->', `<div class="look-notes" lang="${lang}">${fragment('jacket-method')}</div>
+        <template><div class="look-notes method-copy-measure" lang="${other}" aria-hidden="true">${fragment('jacket-method', other)}</div></template>`);
+}
 const bodyClass = home ? undefined : project || page === 'our-work' ? 'portfolio-page' : page + '-page';
 const styles = ['assets/fonts', 'home'];
 if (russian) styles.push('home-ru');
@@ -49,7 +54,7 @@ if (hasServices) scripts.unshift(russian ? 'services-ru' : 'services');
 if (project) {
   styles.push('project');
   scripts.push('project');
-  if (page === 'visual-bakery-showreel' || page === 'custom-avatars') {
+  if (page === 'visual-bakery-showreel' || page === 'custom-avatars' || page === 'dog-avatars') {
     styles.push('project-media');
     scripts.push('project-media');
   }
@@ -57,7 +62,7 @@ if (project) {
     styles.push('visual-bakery');
     scripts.push('visual-bakery');
   }
-  if (page === 'custom-avatars' || page === 'jackets') {
+  if (page === 'custom-avatars' || page === 'jackets' || page === 'dog-avatars') {
     styles.push(page);
     scripts.push(page);
   }

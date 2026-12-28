@@ -69,11 +69,11 @@ export const visualBakeryShowreel: Project = {
             labels: ['Screenshot from CLO3D', '3D view', 'Screenshot from CLO3D', '3D view'],
             media: [
               [
-                { kind: 'image', img: sneakerClo, alt: 'Sneaker in CLO: the 3D model, its pattern pieces and the product photos used as references' },
+                { kind: 'image', img: sneakerClo, alt: 'Sneaker in CLO3D: the 3D model, its pattern pieces and the product photos used as references' },
                 sneakerModel('3D model of the sneaker', 'Rotate in 3D'),
               ],
               [
-                { kind: 'image', img: bagClo, alt: 'Suede hobo bag with a knotted handle and a chain in CLO: the 3D model, its pattern pieces and the product photos used as references' },
+                { kind: 'image', img: bagClo, alt: 'Suede hobo bag with a knotted handle and a chain in CLO3D: the 3D model, its pattern pieces and the product photos used as references' },
                 bagModel('3D model of the suede bag', 'Rotate in 3D'),
               ],
             ],
@@ -128,11 +128,11 @@ export const visualBakeryShowreel: Project = {
             labels: ['Скриншот из CLO3D', '3D-просмотр', 'Скриншот из CLO3D', '3D-просмотр'],
             media: [
               [
-                { kind: 'image', img: sneakerClo, alt: 'Кроссовок в CLO: 3D-модель, детали кроя и фото изделия, использованные как референсы' },
+                { kind: 'image', img: sneakerClo, alt: 'Кроссовок в CLO3D: 3D-модель, детали кроя и фото изделия, использованные как референсы' },
                 sneakerModel('3D-модель кроссовка', 'Покрутить в 3D'),
               ],
               [
-                { kind: 'image', img: bagClo, alt: 'Замшевая сумка-хобо с завязанной узлом ручкой и цепочкой в CLO: 3D-модель, детали кроя и фото изделия, использованные как референсы' },
+                { kind: 'image', img: bagClo, alt: 'Замшевая сумка-хобо с завязанной узлом ручкой и цепочкой в CLO3D: 3D-модель, детали кроя и фото изделия, использованные как референсы' },
                 bagModel('3D-модель замшевой сумки', 'Покрутить в 3D'),
               ],
             ],

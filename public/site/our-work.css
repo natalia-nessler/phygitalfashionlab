@@ -12,6 +12,7 @@
 .reverse { background:var(--powder) }
 .spread-art { background:#f1efed }
 .spread-art img { mix-blend-mode:normal }
+.spread-art.dog-collection { background:var(--ink) }
 .spread-art.design-boards { display:flex; flex-direction:column; justify-content:center; aspect-ratio:auto }
 .design-boards img { position:static; height:auto; flex:none }
 .spread-title { font-size:min(8.8cqi,5rem); text-wrap:balance }

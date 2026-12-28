@@ -9,34 +9,36 @@
   };
   const loop = document.querySelector('[data-video-loop] video');
   const toggle = document.querySelector('[data-video-loop] button');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (loop && toggle) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Only run the muted turntable while it is on screen. Respect a manual pause.
-  let visible = false;
-  let paused = motion.matches;
-  function updateLoop() {
-    if (visible && !paused && !document.hidden && !document.querySelector('dialog[open]')) {
-      loop.play().catch(() => { toggle.textContent = labels.play; });
-    } else {
-      loop.pause();
+    // Only run the muted turntable while it is on screen. Respect a manual pause.
+    let visible = false;
+    let paused = motion.matches;
+    function updateLoop() {
+      if (visible && !paused && !document.hidden && !document.querySelector('dialog[open]')) {
+        loop.play().catch(() => { toggle.textContent = labels.play; });
+      } else {
+        loop.pause();
+      }
     }
-  }
-  loop.controls = false;
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    paused = !loop.paused;
-    updateLoop();
-  });
-  loop.addEventListener('play', () => { toggle.textContent = labels.pause; });
-  loop.addEventListener('pause', () => { toggle.textContent = labels.play; });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    updateLoop();
-  }).observe(loop);
-  document.addEventListener('visibilitychange', updateLoop);
-  motion.addEventListener('change', () => { paused = motion.matches; updateLoop(); });
-  for (const dialog of document.querySelectorAll('dialog')) {
-    dialog.addEventListener('toggle', updateLoop);
+    loop.controls = false;
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      paused = !loop.paused;
+      updateLoop();
+    });
+    loop.addEventListener('play', () => { toggle.textContent = labels.pause; });
+    loop.addEventListener('pause', () => { toggle.textContent = labels.play; });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateLoop();
+    }).observe(loop);
+    document.addEventListener('visibilitychange', updateLoop);
+    motion.addEventListener('change', () => { paused = motion.matches; updateLoop(); });
+    for (const dialog of document.querySelectorAll('dialog')) {
+      dialog.addEventListener('toggle', updateLoop);
+    }
   }
 
   // Only load the viewer on demand. The browser streams the original GLB directly.
@@ -102,10 +104,11 @@
       task.model = model;
       const attributes = {
         alt: name, 'camera-orbit': task.orbit, 'camera-controls': '', 'interaction-prompt': 'none',
-        'touch-action': 'pan-y', 'disable-pan': '', exposure: '0.75', 'shadow-intensity': '0.5',
+        'touch-action': 'pan-y', 'disable-pan': '', exposure: card.dataset.exposure || '0.75', 'shadow-intensity': '0.5',
         'tone-mapping': 'neutral', 'max-camera-orbit': 'auto auto 125%',
         loading: 'eager', reveal: 'auto', src: task.url
       };
+      if (card.hasAttribute('data-disable-pan')) model.setAttribute('disable-pan', '');
       for (const [key,value] of Object.entries(attributes)) model.setAttribute(key, value);
       if (russian) {
         model.a11y = {

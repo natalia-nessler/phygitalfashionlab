@@ -1,0 +1,2 @@
+# Keep the downloadable avatar files byte-for-byte identical to the exports.
+/public/downloads/dog-avatars/* binary

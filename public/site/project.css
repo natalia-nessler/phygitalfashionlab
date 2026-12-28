@@ -36,6 +36,12 @@
   align-self: center;
   container-type: inline-size;
 }
+.case-subtitle {
+  margin-top: clamp(18px, 2vw, 30px);
+  font-size: var(--copy-size);
+  line-height: 1.4;
+  text-wrap: balance;
+}
 .case-heading h1 {
   margin-top: clamp(21px, 2.05vw, 32px);
   font-size: 12.5cqi;

@@ -56,7 +56,7 @@ export const phoenixJacket: Project = {
             media: [
               { kind: 'image', img: renderFrontBack, alt: 'The Phoenix Jacket in 3D on an avatar, front and back' },
               // Natasha's original 1618×1440 re-encoded to 1296 px wide; a sharper version of public/video/phoenix-jacket.mp4 (main site)
-              { kind: 'video', src: '/video/phoenix-fitting-comparison.mp4', poster: '/img/poster-phoenix-fitting-comparison.jpg', ratio: 1618 / 1440, label: 'The 3D prototype of The Phoenix Jacket next to the fitting of the sewn sample, both in 100% cotton' },
+              { kind: 'video', src: '/video/phoenix-fitting-comparison.mp4', poster: '/img/poster-phoenix-fitting-comparison.jpg', ratio: 1618 / 1440, label: 'Comparing the fit of the Phoenix Jacket in Style3D and at the cotton muslin fitting' },
             ],
           },
           {
@@ -118,7 +118,7 @@ export const phoenixJacket: Project = {
             media: [
               { kind: 'image', img: renderFrontBack, alt: 'Жакет «Феникс» в 3D на аватаре, вид спереди и сзади' },
               // Russian version of the comparison video: captions in the video are in Russian («хлопок 100%»)
-              { kind: 'video', src: '/video/phoenix-fitting-comparison-ru.mp4', poster: '/img/poster-phoenix-fitting-comparison-ru.jpg', ratio: 1214 / 1080, label: '3D-прототип жакета «Феникс» рядом с примеркой сшитого образца, оба из хлопка 100%' },
+              { kind: 'video', src: '/video/phoenix-fitting-comparison-ru.mp4', poster: '/img/poster-phoenix-fitting-comparison-ru.jpg', ratio: 1214 / 1080, label: 'Сравнение посадки жакета «Феникс» в Style3D и на примерке макета из хлопка' },
             ],
           },
           {

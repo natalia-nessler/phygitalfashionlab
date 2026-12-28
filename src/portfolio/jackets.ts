@@ -22,8 +22,8 @@ function copy(lang: 'en' | 'ru'): CaseCopy {
         src: `/site/assets/jackets/${look}-process${ru ? '-ru' : ''}.mp4`,
         poster: `/site/assets/jackets/${look}-muslin.webp`,
         ratio: 960 / 1428,
-        label: ru ? `${names[i]} в CLO от референса до виртуальной примерки`
-          : `Drafting the ${names[i].toLowerCase()} in CLO, from reference to digital fitting`,
+        label: ru ? `${names[i]} в CLO3D от референса до виртуальной примерки`
+          : `Drafting the ${names[i].toLowerCase()} in CLO3D, from reference to digital fitting`,
       })),
     }],
   };

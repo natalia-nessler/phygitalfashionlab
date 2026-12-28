@@ -5,11 +5,11 @@
   },
   "services": {
     "title": "Services — Phygital Fashion Lab",
-    "description": "Explore garment pattern development, virtual fitting, technical documentation, custom avatars and 3D visualization for garments and accessories."
+    "description": "Explore services and pricing for garment pattern development, 3D fitting, technical drawings, production documentation, custom avatars and 3D fashion visualization."
   },
   "our-work": {
     "title": "Projects — Phygital Fashion Lab",
-    "description": "Explore garment patterns, virtual fittings, technical drawings, custom avatars and 3D models of clothing and accessories by Phygital Fashion Lab."
+    "description": "Explore the Phygital Fashion Lab portfolio of garment pattern development, virtual fittings, 3D clothing and accessories, custom avatars and technical drawings."
   },
   "about": {
     "title": "About Us — Phygital Fashion Lab",
@@ -21,26 +21,30 @@
   },
   "jackets": {
     "title": "From Reference to 3D Prototype — Phygital Fashion Lab",
-    "description": "I used CLO’s 3D Pen to recreate two jackets from reference photos. See how I developed the patterns and checked the fit of each jacket on a custom avatar."
+    "description": "Jacket pattern drafting from photos in CLO3D. See how I used CLO’s 3D Pen to develop two jacket patterns and checked the fit on custom avatars."
   },
   "phoenix-jacket": {
     "title": "The Phoenix Jacket — Phygital Fashion Lab",
-    "description": "The Phoenix Jacket for MILLA BERILLO DESIGN BUREAU. From the designer’s sketch to a 3D prototype, a cotton muslin fitting and the finished jacket."
+    "description": "Pattern development in Style3D for the Phoenix Jacket by MILLA BERILLO DESIGN BUREAU. Compare the 3D prototype, cotton muslin fitting and finished jacket."
   },
   "gazprom-media-dress": {
     "title": "Gazprom Media Merch Dress — Phygital Fashion Lab",
-    "description": "Factory Base hired me to carry out the 3D fittings for Gazprom Media’s SPIEF dress. The first physical sample was approved."
+    "description": "Factory Base hired me to carry out 3D fittings in Style3D for Gazprom Media’s SPIEF dress. The first physical sample was approved."
   },
   "visual-bakery-showreel": {
     "title": "3D Visualization for CGI Videos — Phygital Fashion Lab",
-    "description": "3D models, fabric textures and animation for CGI videos by Visual Bakery. Watch the showreel and explore the blouse, sneaker, bag and hoodie in 3D."
+    "description": "3D clothing and accessory models, fabric textures and animation for CGI videos by Visual Bakery. Watch the showreel and explore four interactive models."
   },
   "custom-avatars": {
     "title": "Custom 3D Avatar for CLO3D and Style3D — Phygital Fashion Lab",
-    "description": "Compare three types of 3D avatars for garment fitting. Explore interactive models and download the photo and measurement guide."
+    "description": "Compare three types of custom 3D avatars for virtual fitting in CLO3D or Style3D. Start with a body scan or four photos and seven measurements. Download the guide."
   },
   "sketch-to-technical-design": {
     "title": "Technical Drawing & Garment Description — Phygital Fashion Lab",
-    "description": "See how a rough sketch becomes a technical drawing, a garment description and an AI concept preview. Explore a longline vest and the Crystal bridal gown."
+    "description": "From a rough sketch to a technical fashion drawing, garment description and AI visualization. Explore a top with a longline vest and the Crystal bridal gown."
+  },
+  "dog-avatars": {
+    "title": "CLO3D Dog Avatars — Phygital Fashion Lab",
+    "description": "Explore seven dog avatars for CLO3D, download size L for free in AVT or OBJ format, or request a custom avatar for a specific breed or your own dog."
   }
 }
